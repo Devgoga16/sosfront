@@ -1,5 +1,11 @@
 // Cliente HTTP para sosback. Guarda el token de sesión en el navegador.
-const BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+// URL de la API. Si se configuró sin protocolo (p. ej. "api.midominio.com"), se asume https://
+function normalizarBase(url = '') {
+  const u = url.trim().replace(/\/+$/, '');
+  if (!u) return '';
+  return /^https?:\/\//i.test(u) ? u : `https://${u}`;
+}
+const BASE = normalizarBase(import.meta.env.VITE_API_URL);
 const KEY = 'sos-token';
 
 export const tokenStore = {
