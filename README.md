@@ -18,6 +18,12 @@ Necesita el backend [`sosback`](../sosback) corriendo en el puerto 4000: en desa
 
 Para producción, define `VITE_API_URL` con la URL pública de la API (ver `.env.example`) y ejecuta `npm run build`; el resultado queda en `dist/`.
 
+## Despliegue en Vercel
+
+1. Importa el repo en Vercel (detecta Vite; `vercel.json` ya configura el build y las rutas).
+2. En *Settings → Environment Variables* agrega `VITE_API_URL` con la URL pública de la API (por ejemplo `https://api.tudominio.com`, sin `/` al final).
+3. Vuelve a desplegar. En el backend, agrega el dominio de Vercel a `CORS_ORIGIN`.
+
 ## Estructura
 
 ```
