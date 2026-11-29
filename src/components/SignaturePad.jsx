@@ -75,8 +75,9 @@ const SignaturePad = forwardRef(function SignaturePad({ onChange }, ref) {
 
   return (
     <div className="sig">
+      <div className="baseline" aria-hidden="true" />
       <canvas ref={canvasRef} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} aria-label="Área de firma" />
-      {empty && <div className="ph">Firma aquí con el dedo</div>}
+      {empty && <div className="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>Firma aquí con el dedo</div>}
     </div>
   );
 });

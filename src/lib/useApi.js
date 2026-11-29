@@ -1,26 +1,38 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
 
-// Carga datos de la API y expone { data, error, cargando, recargar, setData }
-export function useApi(path, deps = []) {
+// Carga datos de la API. Opciones: { refresco: ms } para actualizar en segundo plano.
+// Expone { data, error, cargando, recargar, setData }
+export function useApi(path, deps = [], { refresco } = {}) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
-  const [cargando, setCargando] = useState(true);
+  const [cargando, setCargando] = useState(Boolean(path));
+  const vivo = useRef(true);
 
-  const recargar = useCallback(async () => {
+  const recargar = useCallback(async ({ silencioso } = {}) => {
     if (!path) { setCargando(false); return; }
-    setCargando(true);
+    if (!silencioso) setCargando(true);
     try {
-      setData(await api(path));
-      setError(null);
+      const d = await api(path);
+      if (vivo.current) { setData(d); setError(null); }
     } catch (e) {
-      setError(e);
+      if (vivo.current && !silencioso) setError(e);
     } finally {
-      setCargando(false);
+      if (vivo.current) setCargando(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path, ...deps]);
 
-  useEffect(() => { recargar(); }, [recargar]);
+  useEffect(() => { vivo.current = true; recargar(); return () => { vivo.current = false; }; }, [recargar]);
+
+  // Actualización silenciosa periódica (y al volver a la pestaña)
+  useEffect(() => {
+    if (!refresco || !path) return;
+    const t = setInterval(() => { if (document.visibilityState === 'visible') recargar({ silencioso: true }); }, refresco);
+    const onVis = () => { if (document.visibilityState === 'visible') recargar({ silencioso: true }); };
+    document.addEventListener('visibilitychange', onVis);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', onVis); };
+  }, [refresco, path, recargar]);
+
   return { data, error, cargando, recargar, setData };
 }

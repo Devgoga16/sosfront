@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { subirImagen } from '../lib/api.js';
+import Icon from './Icon.jsx';
 
 // Reduce la foto antes de subirla (máx. 1600 px, JPEG) para ahorrar datos móviles
 async function comprimir(file) {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
   try {
     const bmp = await createImageBitmap(file);
-    const max = 1600;
-    const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas');
     c.width = Math.round(bmp.width * k);
     c.height = Math.round(bmp.height * k);
@@ -29,13 +29,13 @@ export default function PhotoUploader({ fotos, onChange, max = 12 }) {
     if (!files.length) return;
     setError('');
     setSubiendo((n) => n + files.length);
-    const nuevas = [];
     for (const f of files) {
-      try { nuevas.push(await subirImagen(await comprimir(f))); }
-      catch (err) { setError(err.message); }
+      try {
+        const url = await subirImagen(await comprimir(f));
+        onChange((prev) => [...prev, url]);
+      } catch (err) { setError(err.message); }
       finally { setSubiendo((n) => n - 1); }
     }
-    onChange((prev) => [...prev, ...nuevas]);
   }
 
   return (
@@ -44,18 +44,19 @@ export default function PhotoUploader({ fotos, onChange, max = 12 }) {
         {fotos.map((u) => (
           <div className="photo" key={u}>
             <img src={u} alt="Foto del vehículo" loading="lazy" />
-            <button type="button" className="x" aria-label="Quitar foto" onClick={() => onChange((prev) => prev.filter((x) => x !== u))}>×</button>
+            <button type="button" className="x" aria-label="Quitar foto" onClick={() => onChange((prev) => prev.filter((x) => x !== u))}><Icon name="x" size={14} strokeWidth={2.6} /></button>
           </div>
         ))}
-        {Array.from({ length: subiendo }).map((_, i) => <div className="photo" key={`s${i}`}><div className="spinner" style={{ margin: '38% auto' }} /></div>)}
+        {Array.from({ length: subiendo }).map((_, i) => <div className="photo skel" key={`s${i}`} />)}
         {fotos.length + subiendo < max && (
           <label className="photo-add">
-            <span>+ Foto</span>
+            <Icon name="camera" size={22} />
+            <span>Tomar foto</span>
             <input type="file" accept="image/*" capture="environment" multiple onChange={elegir} />
           </label>
         )}
       </div>
-      {error && <div className="alert alert-err">{error}</div>}
+      {error && <div className="alert alert-err"><Icon name="alert" size={18} /><span>{error}</span></div>}
     </div>
   );
 }
