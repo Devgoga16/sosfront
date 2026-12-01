@@ -21,7 +21,7 @@ export default function AddressInput({ value, onChange, placeholder, required, i
 
   useEffect(() => {
     const q = texto.trim();
-    if (q.length < 3 || q === ultimo.current) { if (q.length < 3) setItems([]); return; }
+    if (q.length < 3 || q === ultimo.current) { setBuscando(false); if (q.length < 3) setItems([]); return; }
     let vigente = true; // si se sigue escribiendo, se ignora la respuesta vieja
     const t = setTimeout(async () => {
       setBuscando(true);
