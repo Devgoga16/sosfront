@@ -164,7 +164,12 @@ export default function ServicioForm() {
         <Seccion n="3" titulo="Ruta y horario">
           <Field label="Recojo (origen)"><AddressInput value={f.origen} onChange={(v) => set('origen', v)} placeholder="Busca la dirección de recojo" required icon="pin" /></Field>
           <Field label="Destino"><AddressInput value={f.destino} onChange={(v) => set('destino', v)} placeholder="Busca la dirección de destino" required icon="flag" /></Field>
-          {(f.origen.lat != null || f.destino.lat != null) && <MapaRuta origen={f.origen} destino={f.destino} />}
+          {(f.origen.lat != null || f.destino.lat != null) && (
+            <div>
+              <MapaRuta origen={f.origen} destino={f.destino} onMover={(cual, c) => set(cual, { ...f[cual], ...c })} />
+              <p className="xs muted" style={{ marginTop: 6 }}>¿El punto no es exacto? Arrastra el pin A o B en el mapa.</p>
+            </div>
+          )}
           <div className="grid2">
             <Field label="Fecha y hora de recojo">
               <input className="input" type="datetime-local" value={f.programadoPara} onChange={(e) => set('programadoPara', e.target.value)} required />

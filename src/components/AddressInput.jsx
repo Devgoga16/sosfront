@@ -81,7 +81,11 @@ export default function AddressInput({ value, onChange, placeholder, required, i
               <span className="grow"><b>{it.principal}</b>{it.secundario && <div className="xs muted">{it.secundario}</div>}</span>
             </button>
           ))}
-          <div className="ac-foot">{proveedor === 'google' ? 'Sugerencias de Google' : 'Sugerencias de OpenStreetMap'}</div>
+          <div className="ac-foot">
+            {proveedor === 'google' ? 'Sugerencias de Google'
+              : proveedor === 'geoapify' ? <>Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noreferrer">Geoapify</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a></>
+              : <>Sugerencias de © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a></>}
+          </div>
         </div>
       )}
     </div>

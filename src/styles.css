@@ -183,6 +183,9 @@ textarea.input{min-height:90px;resize:vertical}
 .mk-pin{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 12px Inter,sans-serif;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
 .mk-pin.o{background:var(--ink);color:#fff}
 .mk-pin.d{background:var(--amber);color:var(--ink)}
+.mk-pin.drag{cursor:grab;box-shadow:0 0 0 5px rgba(255,179,61,.35),0 4px 10px rgba(0,0,0,.3)}
+.leaflet-dragging .mk-pin.drag{cursor:grabbing}
+.ac-foot a{color:inherit;text-decoration:underline}
 .leaflet-container{font-family:Inter,sans-serif}
 
 /* ---------- Toasts ---------- */
