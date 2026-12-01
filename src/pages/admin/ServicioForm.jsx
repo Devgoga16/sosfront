@@ -6,7 +6,6 @@ import { aInputLocal, numero } from '../../lib/format.js';
 import Icon from '../../components/Icon.jsx';
 import { Avatar, ErrorMsg, Field, Skeleton } from '../../components/ui.jsx';
 import AddressInput from '../../components/AddressInput.jsx';
-import { MapaRuta } from '../../components/Ruta.jsx';
 import { useToast } from '../../components/Toast.jsx';
 
 const VACIO = {
@@ -162,14 +161,8 @@ export default function ServicioForm() {
         </Seccion>
 
         <Seccion n="3" titulo="Ruta y horario">
-          <Field label="Recojo (origen)"><AddressInput value={f.origen} onChange={(v) => set('origen', v)} placeholder="Busca la dirección de recojo" required icon="pin" /></Field>
-          <Field label="Destino"><AddressInput value={f.destino} onChange={(v) => set('destino', v)} placeholder="Busca la dirección de destino" required icon="flag" /></Field>
-          {(f.origen.lat != null || f.destino.lat != null) && (
-            <div>
-              <MapaRuta origen={f.origen} destino={f.destino} onMover={(cual, c) => set(cual, { ...f[cual], ...c })} />
-              <p className="xs muted" style={{ marginTop: 6 }}>¿El punto no es exacto? Arrastra el pin A o B en el mapa.</p>
-            </div>
-          )}
+          <Field label="Recojo (origen)"><AddressInput value={f.origen} onChange={(v) => set('origen', v)} placeholder="Ej.: Av. Larco 345, Miraflores" required icon="pin" /></Field>
+          <Field label="Destino"><AddressInput value={f.destino} onChange={(v) => set('destino', v)} placeholder="Ej.: Calle Las Begonias 415, San Isidro" required icon="flag" /></Field>
           <div className="grid2">
             <Field label="Fecha y hora de recojo">
               <input className="input" type="datetime-local" value={f.programadoPara} onChange={(e) => set('programadoPara', e.target.value)} required />

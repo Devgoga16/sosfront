@@ -20,10 +20,10 @@ export function Ruta({ origen, destino, origenLabel = 'Recojo', destinoLabel = '
 }
 
 // Con coordenadas: mapa con ambos puntos. Sin coordenadas: vista de Google del recojo.
-export function MapaRuta({ origen, destino, style, onMover }) {
+export function MapaRuta({ origen, destino, style }) {
   const o = typeof origen === 'string' ? { direccion: origen } : origen;
   const d = typeof destino === 'string' ? { direccion: destino } : destino;
-  if (o?.lat != null || d?.lat != null) return <MapaLeaflet origen={o} destino={d} style={style} onMover={onMover} />;
+  if (o?.lat != null || d?.lat != null) return <MapaLeaflet origen={o} destino={d} style={style} />;
   const src = embedRuta(null, o?.direccion ? o : d);
   if (!src) return null;
   return <iframe className="map-frame" title="Mapa del recojo" src={src} loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={style} />;
