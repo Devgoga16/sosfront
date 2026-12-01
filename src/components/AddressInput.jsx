@@ -22,15 +22,16 @@ export default function AddressInput({ value, onChange, placeholder, required, i
   useEffect(() => {
     const q = texto.trim();
     if (q.length < 3 || q === ultimo.current) { if (q.length < 3) setItems([]); return; }
+    let vigente = true; // si se sigue escribiendo, se ignora la respuesta vieja
     const t = setTimeout(async () => {
       setBuscando(true);
       try {
         const r = await api(`/lugares/buscar?q=${encodeURIComponent(q)}&sesion=${sesion.current}`);
-        setItems(r.items || []); setProveedor(r.proveedor); setActivo(-1);
-      } catch { setItems([]); }
-      finally { setBuscando(false); }
+        if (vigente) { setItems(r.items || []); setProveedor(r.proveedor); setActivo(-1); }
+      } catch { if (vigente) setItems([]); }
+      finally { if (vigente) setBuscando(false); }
     }, 280);
-    return () => clearTimeout(t);
+    return () => { vigente = false; clearTimeout(t); };
   }, [texto]);
 
   async function elegir(it) {
